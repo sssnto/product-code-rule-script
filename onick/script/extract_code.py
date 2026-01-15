@@ -133,7 +133,7 @@ def extract_product_code(title):
         if '超二代' in after_onick:
             return 'CS-70-超二代'
         elif '二代加' in after_onick:
-            return 'CS-70-二代加'
+            return 'CS-70-二代'  # 去掉"加"字
         return 'CS-70'
     
     # 特殊处理：LS320（区分带打印和不带打印）
@@ -182,8 +182,12 @@ def extract_product_code(title):
             return f"{code_result}-停产"
         return code_result
     
+    # 特殊处理：RE45L（优先处理，避免被RE45拦截）
+    if 'RE45L' in after_onick.upper():
+        return 'RE45L'
+    
     # 特殊处理：RE45（区分是否带录像功能和停产）
-    if 'RE45' in after_onick.upper() and 'RE45L' not in after_onick.upper():
+    if 'RE45' in after_onick.upper():
         if '带录像功能' in after_onick or '（带录像功能）' in after_onick:
             return 'RE45-录像'
         code_result = 'RE45'
@@ -248,7 +252,8 @@ def extract_product_code(title):
         r'(极目\d+[-xX]\d+[xX]?\d+[A-Za-z]*)',  # 支持极目10-30x50这种格式
         r'(黑鹰系列?\d+[xX]\d+[A-Za-z]*)',  # 支持黑鹰10x50ED（没有"系列"字样）
         r'(天眼系列\d+[-xX]?\d+[xX]?\d+[A-Za-z]*)',
-        r'(侦察兵\d+[xX]?\d+[A-Za-z]*)',
+        r'(侦察兵系列?\d+[-xX]?\d+[xX]?\d+[A-Za-z]*)',  # 支持侦察兵系列20-60x80ED这种格式
+        r'(侦察兵\d+[xX]?\d+[A-Za-z]*)',  # 支持侦察兵7515这种格式
         r'(旅行者\d+[xX]\d+[A-Za-z]*)',
     ]
     for pattern in series_patterns:
